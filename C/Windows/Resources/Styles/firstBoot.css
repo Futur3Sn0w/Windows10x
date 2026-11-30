@@ -1,0 +1,660 @@
+.firstBoot{
+    display: flex;
+    position: absolute;
+    z-index: 200;
+    width: 100vw;
+    height: 100vh;
+    transform: scale(1);
+    transition: opacity 3s, transform 3s;
+}
+
+.fbBootScreen{
+    display: flex;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    align-items: center;
+    justify-content: center;
+    animation: displayOOBE 12s forwards;
+}
+
+.bootLogo{
+    opacity: 0;
+    width: 170px;
+    height: 170px;
+    background-image: url("../../Boot/Resources/bootres.svg");
+    background-size: cover;
+    position: absolute;
+    top: 30%;
+    animation: bootAppear 8s forwards;
+    animation-delay: 1s;
+}
+
+#preBootstrapLoading{
+    opacity: 0;
+    margin: auto;
+    position: absolute;
+    bottom: 20%;
+    width: 50px;
+    height: 50px;
+    animation: bootAppear 10s forwards;
+    animation-delay: 1s;
+}
+
+.radial{
+    fill: none;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+    stroke: white;
+}
+
+.radial-bg{
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    margin: 10px;
+}
+
+.radial-infinite{
+    animation: spin-infinite 2s linear infinite;
+}
+
+.fbOOBE{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #dceeff;
+}
+
+.fbOBackground{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 1;
+    background-image: url("../../OOBE/Media/background.png");
+    background-size: cover;
+    background-position: center;
+    transition: opacity .2s;
+}
+
+.fboContainer{
+    width: min(88vw, 1120px);
+    height: min(84vh, 760px);
+    background-color: var(--OOBEBack);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: var(--sys-radius-card);
+    box-shadow: var(--sys-shadow-window);
+    transform: translate(-50%, -50%);
+    display: flex;
+    overflow: hidden;
+    transition: opacity .2s;
+}
+
+.fbosLR{
+    position: relative;
+    width: 50%;
+    height: 100%;
+}
+
+.fbLeftImage{
+    width: 340px;
+    opacity: 0;
+    transform: translateX(-140%);
+    transition: opacity .3s, transform .3s;
+}
+
+.fbLeftImg1{
+    animation: s1ImgAppear .3s forwards;
+    animation-delay: 12s;
+}
+
+.fbos1Left, .fbos2Left, .fbos3Left{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fbosRight{
+    padding: 50px;
+}
+
+.fbrH::before{
+    content: attr(data-frHeader);
+    font: 400 25px Segb;
+}
+
+.fbrB{
+    font: 400 15px Seg;
+    color:rgba(0, 0, 0, 0.7);
+    padding-top: 10px;
+}
+
+.fbrEI{
+    position: absolute;
+    top: 17%;
+    font: 400 13px Seg;
+    color:rgba(0, 0, 0, 0.4);
+}
+
+.fbr1Form{
+    position: absolute;
+    top: 35%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ffTextbox{
+    resize: none;
+    width: 450px;
+    height: 38px;
+    border-radius: var(--sys-radius-control);
+    border: 2px solid rgb(218, 218, 218);
+    font: 400 16px Segsb;
+    line-height: 34px;
+    padding: 0 50px 0 15px;
+    transition: border .2s;
+    background-color: var(--OOBESearch);
+    color: black;
+    
+}
+
+.ffTextbox:focus {
+    border: 2px solid rgb(146, 146, 146);
+    outline: none;
+}
+
+.ffTextbox::placeholder{
+    color:rgba(0, 0, 0, 0.5)
+}
+
+.ffName{
+    margin-bottom: 15px;
+}
+
+.frNextBtn{
+    position: absolute;
+    background-color: var(--accent);
+    color: white;
+    padding: 11px 50px;
+    border-radius: var(--sys-radius-control);
+    bottom: 16%;
+    right: 6%;
+    transition: .15s;
+}
+
+.frNextBtn:hover{
+    background-color: var(--accent-hov);
+}
+
+.fbrError{
+    font: 400 13px Seg;
+    color: rgba(0, 0, 0, 0.6);
+    height: 18px;
+    padding-top: 15px;
+}
+
+.fbOStatus{
+    position: absolute;
+    bottom: 10px;
+    right: 30px;
+    font: 400 40px FLNTREG;
+    color:rgba(0, 0, 0, 0.7);
+}
+
+.f1Lbl{
+    font: 400 15px Segsb;
+
+}
+
+.fboScreen1{
+    z-index: 2;
+}
+
+.fboScreen2{
+    position: absolute;
+    z-index: 1;
+    opacity: 0;
+}
+
+.fboScreen3{
+    position: absolute;
+    z-index: 0;
+    opacity: 0;
+}
+
+.fboScreenLast{
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+}
+
+.wsFB::before {
+    content: "Choose your wallpaper";
+    font: 400 20px Segsb;
+    position: absolute;
+    top: 10px;
+}
+
+.frNext2Skip{
+    right: 25%;
+    background-color: transparent;
+    color: black;
+}
+
+.frNext2Skip:hover{
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.fboScreenLast{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.fbLastCover{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+}
+
+.fbLastLbl1{
+    font: 400 40px Segb;
+}
+
+.fbLastLbl2{
+    font: 400 17px Segsb;
+    margin-bottom: 40px;
+}
+
+.fbLastImg{
+    width: 500px;
+}
+
+.fbr3Box{
+    width: 95%;
+    height: 65%;
+    border-radius: 15px;
+    margin-top: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.05);
+    color: black;
+    font: 400 13px Seg;
+    padding: 10px;
+    overflow: scroll;
+}
+
+.fbosBackBtn{
+    z-index: 300;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    border-radius: 4px;
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    color: black;
+    font: 400 30px FLNTREG;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color .1s;
+}
+
+.fbosBackBtn::before{
+    content: "";
+}
+
+.fbosBackBtn:hover{
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.fbr1ComeBack{
+    position: absolute;
+    bottom: 23%;
+    font: 400 15px Segsb;
+    color: white;
+    transition: 1s color .1s;
+}
+
+.fbr1ComeBack::before{
+    content: "Your information has been saved. Visit the Settings app later to change this information.";
+}
+
+.frNext4{
+    bottom: 15px;
+    right: 50%;
+    transform: translateX(50%);
+}
+
+/* Keep the profile step readable across desktop, tablet, and narrow windows. */
+.fboScreen1{
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.fboScreen1 .fbos1Left,
+.fboScreen1 .fbosRight1{
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.fboScreen1 .fbos1Left{
+    padding: 24px;
+}
+
+.fboScreen1 .fbLeftImage{
+    display: block;
+    width: min(100%, 340px);
+    max-height: 82%;
+    object-fit: contain;
+}
+
+.fboScreen1 .fbosRight1{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    overflow-y: auto;
+    padding: clamp(24px, 4vw, 56px);
+}
+
+.fboScreen1 .fbrH::before{
+    font-size: clamp(22px, 2.2vw, 30px);
+}
+
+.fboScreen1 .fbrEI,
+.fboScreen1 .fbr1Form,
+.fboScreen1 .fbr1ComeBack,
+.fboScreen1 .frNextBtn{
+    position: static;
+    transform: none;
+}
+
+.fboScreen1 .fbrEI{
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 13px;
+}
+
+.fboScreen1 .fbr1Form{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.fboScreen1 .ffTextbox{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 14px;
+}
+
+.fboScreen1 .ffName{
+    margin-bottom: 8px;
+}
+
+.fboScreen1 .fbrError{
+    height: auto;
+    padding-top: 8px;
+    line-height: 1.45;
+}
+
+.fboScreen1 .fbr1ComeBack{
+    display: none;
+}
+
+.fboScreen1 .frNextBtn{
+    align-self: flex-end;
+    flex: 0 0 auto;
+    margin-top: auto;
+}
+
+.fboScreen2,
+.fboScreen3{
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.fboScreen2 .fbosLR,
+.fboScreen3 .fbosLR,
+.fboScreen2 .fbosRight,
+.fboScreen3 .fbosRight{
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+}
+
+.fboScreen2 .fbLeftImage,
+.fboScreen3 .fbLeftImage{
+    width: min(100%, 340px);
+    max-height: 82%;
+    object-fit: contain;
+}
+
+.fboScreen2 .fbosRight,
+.fboScreen3 .fbosRight{
+    position: relative;
+    overflow-y: auto;
+    padding: clamp(24px, 4vw, 56px);
+    padding-bottom: 88px;
+}
+
+.fboScreen2 .frNextBtn,
+.fboScreen3 .frNextBtn{
+    bottom: 18px;
+}
+
+.fboScreen2 .frNext2Skip{
+    right: 190px;
+}
+
+.fboScreen3 .fbr3Box{
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 65%;
+}
+
+.fboScreenLast .fbLastImg{
+    width: min(500px, 70%);
+    max-height: 52%;
+    object-fit: contain;
+}
+
+@media (max-width: 800px){
+    .fboContainer{
+        width: calc(100vw - 24px);
+        height: calc(100vh - 24px);
+        max-height: none;
+    }
+
+    .fboScreen1{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(120px, 24vh) minmax(0, 1fr);
+    }
+
+    .fboScreen1 .fbos1Left{
+        padding: 12px 20px 0;
+    }
+
+    .fboScreen1 .fbLeftImage{
+        width: auto;
+        height: 100%;
+        max-height: 180px;
+    }
+
+    .fboScreen1 .fbosRight1{
+        gap: 8px;
+        padding: 20px clamp(20px, 6vw, 40px) 24px;
+    }
+
+    .fboScreen2,
+    .fboScreen3{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(100px, 20vh) minmax(0, 1fr);
+    }
+
+    .fboScreen2 .fbosLR,
+    .fboScreen3 .fbosLR{
+        padding: 10px 20px 0;
+    }
+
+    .fboScreen2 .fbLeftImage,
+    .fboScreen3 .fbLeftImage{
+        width: auto;
+        height: 100%;
+        max-height: 150px;
+    }
+
+    .fboScreen2 .fbosRight,
+    .fboScreen3 .fbosRight{
+        padding: 18px 24px 84px;
+    }
+
+    .fboScreen3 .fbr3Box{
+        max-height: none;
+        height: 48%;
+    }
+
+    .fboScreenLast .fbLastImg{
+        max-width: 72vw;
+        max-height: 40vh;
+    }
+}
+
+@media (max-width: 480px){
+    .fboScreen1{
+        grid-template-rows: minmax(100px, 18vh) minmax(0, 1fr);
+    }
+
+    .fboScreen1 .fbosRight1{
+        padding: 16px 18px 20px;
+    }
+
+    .fboScreen1 .fbrH::before{
+        font-size: 22px;
+    }
+
+    .fboScreen1 .frNextBtn{
+        padding: 10px 32px;
+    }
+
+    .fboScreen2 .fbosRight,
+    .fboScreen3 .fbosRight{
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .fboScreen2 .frNext2Skip{
+        right: 138px;
+    }
+
+    .fboScreen2 .frNextBtn,
+    .fboScreen3 .frNextBtn{
+        padding: 10px 26px;
+    }
+
+    .fboScreen3 .fbr3Box{
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+@media (max-height: 650px){
+    .fboContainer{
+        height: calc(100vh - 24px);
+    }
+
+    .fboScreen1 .fbosRight1,
+    .fboScreen2 .fbosRight,
+    .fboScreen3 .fbosRight{
+        padding-top: 18px;
+        padding-bottom: 72px;
+    }
+
+    .fboScreen1 .fbos1Left,
+    .fboScreen2 .fbosLR,
+    .fboScreen3 .fbosLR{
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
+
+@keyframes spin-infinite{
+    0%{
+        stroke-dasharray:.01px 43.97px;
+        transform:rotate(0deg)
+    }
+        
+    50%{
+        stroke-dasharray:21.99px 21.99px;
+        transform:rotate(450deg)
+    }
+
+    100%{
+        stroke-dasharray:.01px 43.97px;
+        transform:rotate(1080deg)
+    }
+}
+
+@keyframes bootAppear {
+    0%{
+        opacity: 0;
+    }
+
+    5%{
+        opacity: 1;
+    }
+
+    95%{
+        opacity: 1;
+    }
+
+    100%{
+        opacity: 0;
+    }
+}
+
+@keyframes displayOOBE {
+    0%{
+        opacity: 1;
+        z-index: 202;
+    }
+
+    95%{
+        opacity: 1;
+        z-index: 202;
+    }
+      
+    100%{
+        z-index: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes s1ImgAppear {
+    100%{
+        opacity: 1;
+        transform: translate(0%);
+    }
+}

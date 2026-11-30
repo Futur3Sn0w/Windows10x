@@ -1,0 +1,24 @@
+@font-face {
+    font-family: Seg;
+    src: url(../../Fonts/normal.ttf);
+}
+
+@font-face {
+    font-family: Segb;
+    src: url(../../Fonts/bold.ttf);
+}
+
+@font-face {
+    font-family: Segsb;
+    src: url(../../Fonts/semi.ttf);
+}
+
+@font-face {
+    font-family: FLNTFILL;
+    src: url(../../Fonts/fluent_filled.ttf);
+}
+
+@font-face {
+    font-family: FLNTREG;
+    src: url(../../Fonts/fluent_regular.ttf);
+}

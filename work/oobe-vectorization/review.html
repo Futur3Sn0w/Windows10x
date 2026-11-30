@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows 10X OOBE illustration drafts</title>
+<style>
+  :root { color-scheme: light; font: 15px/1.5 system-ui, sans-serif; color: #24313b; background: #f4f6f7; }
+  body { margin: 0 auto; max-width: 1040px; padding: 28px 22px 60px; }
+  h1 { margin: 0 0 8px; font-size: 26px; } p { max-width: 720px; margin: 0 0 20px; color: #53616b; }
+  .scene { background: white; border: 1px solid #dfe5e8; border-radius: 12px; padding: 16px; margin: 16px 0; }
+  h2 { margin: 0 0 12px; font-size: 17px; font-weight: 650; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  figure { margin: 0; min-width: 0; } figcaption { margin: 0 0 6px; color: #687780; font-size: 12px; }
+  img { display: block; width: 100%; max-width: 444px; height: auto; aspect-ratio: 296 / 268; object-fit: contain; background: #fff; }
+  .note { border-left: 3px solid #d7b936; padding-left: 12px; }
+  @media(max-width:600px) { body { padding: 20px 12px 40px; } .pair { gap: 6px; } .scene { padding: 10px; } }
+</style>
+<body>
+  <h1>Windows 10X OOBE artwork drafts</h1>
+  <p>Source screenshots and hand-built SVG redraws are shown at the same size. The SVG panels animate on load; reload this page to replay. The drawings stay close to the originals, while restrained, staggered motion gives them a polished revival feel. People enter before their surrounding objects.</p>
+  <p class="note">These are review drafts. The supplied source images are only 236–296 pixels wide, so some fine illustration detail is absent. No live OOBE files are changed.</p>
+  <main id="scenes"></main>
+<script>
+const items = [
+  ["02-desk", "Desk items"], ["03-student", "Student and activity icons"],
+  ["04-security", "Protected monitor"], ["05-account", "Account setup"],
+  ["06-keyboard", "Keyboard and office items"], ["07-voices", "People and speech bubbles"]
+];
+const root = document.getElementById("scenes");
+for (const [name, title] of items) {
+  const number = name.slice(0, 2);
+  const scene = document.createElement("section"); scene.className = "scene";
+  scene.innerHTML = `<h2>${number} · ${title}</h2><div class="pair"><figure><figcaption>Source PNG</figcaption><img src="../../C/Windows/OOBE/Media/${Number(number)}.png" alt="Original ${title} illustration"></figure><figure><figcaption>Animated SVG draft</figcaption><img src="drafts/${name}.svg" alt="Vector redraw of ${title}"></figure></div>`;
+  root.append(scene);
+}
+</script>
+</body>
+</html>

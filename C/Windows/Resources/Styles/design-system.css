@@ -1,0 +1,105 @@
+/* Shared Windows 10X revival design language. Keep component-specific layout in its own stylesheet. */
+:root {
+    /* Spacing */
+    --sys-space-1: 4px;
+    --sys-space-2: 8px;
+    --sys-space-3: 12px;
+    --sys-space-4: 16px;
+    --sys-space-5: 20px;
+    --sys-space-6: 24px;
+
+    /* Typography */
+    --sys-font-body: 400 14px Seg;
+    --sys-font-control: 400 14px Segsb;
+    --sys-font-caption: 400 12px Seg;
+    --sys-font-title: 400 22px Segb;
+
+    /* Shape */
+    --sys-radius-control: 4px;
+    --sys-radius-tile: 5px;
+    --sys-radius-surface: 7px;
+    --sys-radius-window: 8px;
+    --sys-radius-card: 8px;
+    --sys-radius-pill: 999px;
+
+    /* Motion */
+    --sys-motion-quick: 120ms;
+    --sys-motion-standard: 200ms;
+    --sys-motion-window: 300ms;
+    --sys-ease-standard: cubic-bezier(.2, .75, .25, 1);
+    --sys-ease-enter: cubic-bezier(.16, 1, .3, 1);
+
+    /* Materials and elevation */
+    --sys-shadow-window: 0 20px 30px rgba(0, 0, 0, .2);
+    --sys-shadow-flyout: 0 5px 20px rgba(0, 0, 0, .3);
+    --sys-shadow-subtle: 0 2px 6px rgba(0, 0, 0, .15);
+    --sys-shadow-taskbar: 0 20px 30px rgba(0, 0, 0, .4);
+    --sys-material-window: blur(90px) saturate(400%);
+
+    /* Semantic aliases to the existing theme and user accent settings */
+    --sys-color-accent: var(--accent);
+    --sys-color-text: var(--font2);
+    --sys-color-text-subtle: var(--font);
+    --sys-color-surface: var(--window-main);
+    --sys-color-material: var(--windowClear);
+    --sys-color-control-hover: var(--context-hov);
+    --sys-color-titlebar-hover: color-mix(in srgb, var(--sys-color-text) 12%, transparent);
+    --sys-color-titlebar-active: color-mix(in srgb, var(--sys-color-text) 22%, transparent);
+    --sys-color-danger: #e81123;
+    --sys-color-danger-pressed: #e36571;
+
+    /* Compatibility aliases for the original component stylesheets */
+    --objectRadi: var(--sys-radius-surface);
+    --buttonRadi: var(--sys-radius-control);
+}
+
+body {
+    font: var(--sys-font-body);
+}
+
+:where(button, input[type="button"], input[type="submit"], [data-ui-interactive="true"]) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+:where(button, input[type="button"], input[type="submit"], [data-ui-interactive="true"]):active {
+    filter: brightness(.92);
+}
+
+:where(button, input[type="button"], input[type="submit"], [data-ui-interactive="true"]):focus-visible {
+    outline: 2px solid var(--sys-color-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--sys-color-accent) 34%, transparent);
+}
+
+:where(input:not([type="button"]):not([type="submit"]), textarea, select):focus-visible {
+    outline: 2px solid var(--sys-color-accent);
+    outline-offset: 2px;
+    border-color: var(--sys-color-accent) !important;
+}
+
+#result:focus-visible,
+.FindaSetting:focus-visible,
+.FindaSetting2:focus-visible,
+.ffTextbox:focus-visible,
+.searchBar:focus-visible {
+    outline: 2px solid var(--sys-color-accent);
+    outline-offset: 2px;
+    border-color: var(--sys-color-accent);
+}
+
+:where(button, input, textarea, select):disabled {
+    cursor: default;
+    opacity: .5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

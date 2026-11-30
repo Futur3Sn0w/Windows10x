@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 263 215" role="img" aria-label="Desk items arranged around a sheet of paper">
+<style>
+  .arrive { opacity: 0; transform-box: fill-box; transform-origin: center; animation: settle 680ms cubic-bezier(.2,.75,.25,1) var(--delay, 0s) both; }
+  .focal { animation-name: focal-settle; }
+  @keyframes settle { 0% { opacity: 0; transform: scale(.96) rotate(var(--tilt, -1.2deg)); } 72% { opacity: 1; transform: scale(1.004) rotate(.35deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+  @keyframes focal-settle { from { opacity: 0; transform: translateY(5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .arrive { animation: none; opacity: 1; transform: none; } }
+</style>
+<defs>
+ <linearGradient id="warmPaper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF5D9"/><stop offset="1" stop-color="#F7E5B3"/></linearGradient>
+ <linearGradient id="softYellow" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#FFF3D0"/><stop offset="1" stop-color="#F7E2AA"/></linearGradient>
+ <linearGradient id="blueGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A7D2E8"/><stop offset="1" stop-color="#D6E7F1"/></linearGradient>
+ <linearGradient id="blueCase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3B80B8"/><stop offset="1" stop-color="#2F73AE"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C7C5C2"/><stop offset=".45" stop-color="#AFAEAE"/><stop offset="1" stop-color="#D1CECB"/></linearGradient>
+ <linearGradient id="shirtBlue" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#4387BF"/><stop offset="1" stop-color="#367AB9"/></linearGradient>
+ <linearGradient id="bubbleGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FBD447"/><stop offset="1" stop-color="#F6C637"/></linearGradient>
+ <linearGradient id="softGray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#BEC0BD"/><stop offset="1" stop-color="#A9AEAB"/></linearGradient>
+ <linearGradient id="hairBrown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58453D"/><stop offset="1" stop-color="#393130"/></linearGradient>
+ <linearGradient id="skinWarm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E4BFA6"/><stop offset="1" stop-color="#D6AA8E"/></linearGradient>
+ <linearGradient id="shieldBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9DCDEB"/><stop offset="1" stop-color="#A7CEE8"/></linearGradient>
+</defs>
+<rect width="263" height="215" fill="#FEFEFE"/>
+
+<g class="arrive focal" style="--delay:.08s;--tilt:-.8deg">
+ <rect x="94" y="50" width="78" height="106" rx="4" fill="#9FCBE7"/><rect x="100" y="57" width="66" height="93" rx="2" fill="#F7F7F4"/>
+ <path fill="#367AB9" d="M115 45h36q4 0 4 4v14q0 5-4 5h-36q-4 0-4-5V49q0-4 4-4z"/><path fill="#246DAA" d="M120 44h25v3h-25z"/>
+ <path fill="#e3e2df" d="m103 129 61-48v65h-61z" fill-opacity=".38"/><path d="m107 143 11-3 5-8 3 7 5-2 4-8 3 10 5-5 2 6 7-6 3 4 8-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="arrive" style="--delay:.22s;--tilt:1deg">
+ <path fill="#f2f2f0" d="m177 13 69-10q5-1 7 4l8 45-61 38-27-63z"/><path fill="#e1e0de" d="m193 46 61 6 7 36-73-22z"/>
+ <path fill="#FAE49A" d="M7 18 99 7q4 0 5 4l10 82-96 18q-4 1-5-4L3 23q-1-4 4-5z"/><path fill="#F6E5AD" d="m12 23 39-5 9 77-40 7zM56 17l42-5 9 77-42 8z"/><path fill="#E2DEE2" d="m18 31 30-4 1 2-30 5zm1 10 30-4 1 2-30 4zm1 10 30-4 1 2-30 4zm1 10 30-4 1 2-30 4zm1 10 30-4 1 2-30 4zm1 10 30-4 1 2-30 4zm9-51 33-4 1 2-33 4zm1 10 33-4 1 2-33 4zm1 10 33-4 1 2-33 4zm1 10 33-4 1 2-33 4zm1 10 33-4 1 2-33 4zm1 10 33-4 1 2-33 4z"/>
+ <path fill="#F2CF60" d="m51 17 3-1 9 78-3 1z"/><path fill="#E9C95C" d="m56 16 3 0 9 78-3 1z"/><path fill="#fff" d="m54 19 2 0 8 72-2 0z" fill-opacity=".65"/>
+</g>
+<g class="arrive" style="--delay:.32s;--tilt:1.5deg"><rect x="8" y="111" width="86" height="101" rx="3" fill="#FAE49A"/><path fill="#F6E5AD" d="M13 116h75v91H13z"/><path fill="#E2DEE2" d="m4 122 5-1 1 7-5 1zm3 19 5-1 1 7-5 1zm3 19 5-1 1 7-5 1zm3 19 5-1 1 7-5 1zm3 19 5-1 1 7-5 1z"/><path fill="#fff" d="M21 120h58v2H21z" fill-opacity=".55"/></g>
+<g class="arrive" style="--delay:.4s;--tilt:1deg"><path fill="#F2CF60" d="M181 81q-4-5 0-10l5-7 8 5-3 8-2 3-2-1-2 4-4-2z"/><path fill="#F4D36E" d="m190 73 5 3-38 62-5 3 1-7z"/><path fill="#FFEAA4" d="m151 137 6-3-4 9-4 2z"/><path fill="#D8A839" d="m182 65 4-4q2-2 5 0l4 4-5 7z"/></g>
+<g class="arrive" style="--delay:.48s;--tilt:-1.2deg"><circle cx="192" cy="20" r="19" fill="#F9CB3A"/><circle cx="192" cy="20" r="13.5" fill="#704E38"/><path fill="#fff" d="M180 9a14 14 0 0 1 17-3l-2 3q-8-3-14 3z" fill-opacity=".42"/><path fill="#E4DED9" d="m207 31 8 3 31 41-7 5z"/><path fill="#F9CB3A" d="M207 16q9 2 12 8l-8 3z"/></g>
+<g class="arrive" style="--delay:.56s;--tilt:1.3deg"><rect x="65" y="168" width="60" height="41" rx="3" fill="#5288B8" transform="rotate(9 95 188)"/><path fill="#3779B8" d="m69 170 55 9-3 29-56-10z"/><path fill="#286EA9" d="m69 170 30 23-34 5z"/><path fill="#65A3D3" d="m69 170 55 9-25 14z"/><path fill="#D4E4EF" d="m99 193 25-14-3 29z"/><path fill="none" stroke="#99C2DD" stroke-width="1" d="m69 170 30 23 25-14m-25 14-34 5"/></g>
+</svg>
